@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Plant — ESP32 IoT Dashboard</title>
+    <meta
+      name="description"
+      content="Real-time ESP32 Smart Plant monitoring and automated watering & grow light control dashboard with bilingual Mongolian/English UI and hybrid MQTT + simulator engine."
+    />
+    <meta property="og:title" content="Smart Plant — ESP32 IoT Dashboard" />
+    <meta
+      property="og:description"
+      content="Real-time ESP32 Smart Plant monitoring and automated watering & grow light control dashboard."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('smartplant_theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B1116] dark:text-[#F1F5F9] antialiased selection:bg-emerald-600/20 selection:text-emerald-900 dark:selection:text-emerald-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

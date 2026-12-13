@@ -1,0 +1,6 @@
+{
+  "name": "Smart Plant — ESP32 IoT Dashboard",
+  "description": "Real-time ESP32 Smart Plant monitoring and automated watering & grow light control dashboard with bilingual Mongolian/English UI and hybrid MQTT + simulator engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
