@@ -54,11 +54,11 @@ class SmartPlantEngine {
   private simInterval: ReturnType<typeof setInterval> | null = null;
 
   constructor() {
-    const defaultPreset = PLANT_PRESETS.monstera;
+    const defaultPreset = PLANT_PRESETS.orchid;
     this.config = {
       plantName: defaultPreset.defaultNameMn,
       deviceId: 'ESP32-PLANT-01',
-      speciesPreset: 'monstera',
+      speciesPreset: 'orchid',
       soilMin: defaultPreset.soilMin,
       soilMax: defaultPreset.soilMax,
       pumpDurationSec: defaultPreset.pumpDurationSec,
@@ -742,6 +742,7 @@ class SmartPlantEngine {
           if (topic === this.connection.telemetryTopic) {
             const readNum = (keys: string[], fallback: number, min: number, max: number) => {
               for (const k of keys) {
+                if (parsed[k] === null || parsed[k] === undefined) continue;
                 const v = Number(parsed[k]);
                 if (Number.isFinite(v)) return clamp(v, min, max);
               }

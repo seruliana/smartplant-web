@@ -49,7 +49,7 @@ export class ClientPlantEngine {
   private listeners = new Set<(state: DashboardState) => void>();
 
   constructor() {
-    const defaultPreset = PLANT_PRESETS.monstera;
+    const defaultPreset = PLANT_PRESETS.orchid;
     let savedConfig: Partial<AutomationConfig> = {};
     try {
       const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
@@ -61,7 +61,7 @@ export class ClientPlantEngine {
     this.config = {
       plantName: defaultPreset.defaultNameMn,
       deviceId: 'ESP32-PLANT-01',
-      speciesPreset: 'monstera',
+      speciesPreset: 'orchid',
       soilMin: defaultPreset.soilMin,
       soilMax: defaultPreset.soilMax,
       pumpDurationSec: defaultPreset.pumpDurationSec,

@@ -50,8 +50,8 @@ export function PlantHeroCard({
   onTogglePump,
 }: PlantHeroCardProps) {
   const [imgError, setImgError] = useState(false);
-  const preset = PLANT_PRESETS[config.speciesPreset] ?? PLANT_PRESETS.monstera;
-  const imgSrc = PLANT_IMAGE_PATHS[config.speciesPreset] ?? PLANT_IMAGE_PATHS.monstera;
+  const preset = PLANT_PRESETS[config.speciesPreset] ?? PLANT_PRESETS.orchid;
+  const imgSrc = PLANT_IMAGE_PATHS[config.speciesPreset] ?? PLANT_IMAGE_PATHS.orchid;
 
   const statuses = [
     evaluateMetricStatus(telemetry.soilMoisture, config.soilMin, config.soilMax, 12),

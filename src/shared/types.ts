@@ -1,6 +1,6 @@
 export type SensorKey = 'soilMoisture' | 'temperature' | 'humidity' | 'light';
 
-export type PlantPresetId = 'monstera' | 'basil' | 'ficus' | 'succulent';
+export type PlantPresetId = 'orchid' | 'monstera' | 'basil' | 'ficus' | 'succulent';
 
 export type ControlMode = 'auto' | 'manual';
 
@@ -104,6 +104,23 @@ export interface PlantPreset {
 }
 
 export const PLANT_PRESETS: Record<PlantPresetId, PlantPreset> = {
+  orchid: {
+    id: 'orchid',
+    scientificName: 'Phalaenopsis aphrodite',
+    defaultNameMn: 'Цахирмаа',
+    defaultNameEn: 'Moth Orchid',
+    soilMin: 35,
+    soilMax: 65,
+    pumpDurationSec: 3,
+    lightMinLux: 1000,
+    lightMaxLux: 2500,
+    lightScheduleStartHour: 7,
+    lightScheduleEndHour: 19,
+    tempMin: 18,
+    tempMax: 27,
+    humidityMin: 40,
+    humidityMax: 70,
+  },
   monstera: {
     id: 'monstera',
     scientificName: 'Monstera deliciosa',
