@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Smart Plant — ESP32 IoT Dashboard</title>
+    <title>Smart Plant — Ургамлын хяналт</title>
     <meta
       name="description"
       content="Real-time ESP32 Smart Plant monitoring and automated watering & grow light control dashboard with bilingual Mongolian/English UI and paired MQTT telemetry."
     />
-    <meta property="og:title" content="Smart Plant — ESP32 IoT Dashboard" />
+    <meta property="og:title" content="Smart Plant — Ургамлын хяналт" />
     <meta
       property="og:description"
       content="Real-time ESP32 Smart Plant monitoring and automated watering & grow light control dashboard."
@@ -40,13 +40,17 @@ if (location.hash === '#demo') {
   document.title = 'DEMO • Smart Plant';
   const banner = document.createElement('a');
   banner.href = '/';
-  banner.textContent = 'DEMO • Simulated readings / Туршилт  →  Live dashboard';
+  banner.textContent = 'Туршилтын өгөгдөл  →  Үндсэн хяналтын самбар';
   banner.style.cssText = 'display:block;position:sticky;top:0;z-index:9999;text-align:center;padding:12px;background:#ffdf90;color:#302600';
   document.body.prepend(banner);
   import('./src/main.tsx');
 } else {
   
-  import('./live.mjs');
+  if (!localStorage.getItem('plant-mn-v3')) {
+    localStorage.setItem('smartplant_lang','mn');
+    localStorage.setItem('plant-mn-v3','1');
+  }
+  import('./Dashboard.tsx');
 }
 
     </script>
